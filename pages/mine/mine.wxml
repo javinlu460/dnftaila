@@ -1,0 +1,48 @@
+<!--mine.wxml-->
+<view class="container">
+  <!-- 用户信息卡片 -->
+  <view class="user-card">
+    <image class="user-avatar" src="{{userInfo.avatar}}" mode="aspectFill"></image>
+    <view class="user-info">
+      <text class="user-name">{{userInfo.name}}</text>
+      <text class="user-id">ID: {{userInfo.id}}</text>
+    </view>
+    <view class="user-level">
+      <text class="level-text">Lv.{{userInfo.level}}</text>
+    </view>
+  </view>
+
+  <!-- 数据统计 -->
+  <view class="stats-section">
+    <view class="stat-item" wx:for="{{stats}}" wx:key="id">
+      <text class="stat-number">{{item.value}}</text>
+      <text class="stat-label">{{item.label}}</text>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <view class="menu-group">
+      <text class="menu-group-title">我的服务</text>
+      <view class="menu-item" wx:for="{{serviceMenu}}" wx:key="id" bindtap="onMenuTap" data-id="{{item.id}}">
+        <view class="menu-icon">{{item.icon}}</view>
+        <text class="menu-text">{{item.name}}</text>
+        <text class="menu-arrow">></text>
+      </view>
+    </view>
+
+    <view class="menu-group">
+      <text class="menu-group-title">设置</text>
+      <view class="menu-item" wx:for="{{settingMenu}}" wx:key="id" bindtap="onMenuTap" data-id="{{item.id}}">
+        <view class="menu-icon">{{item.icon}}</view>
+        <text class="menu-text">{{item.name}}</text>
+        <text class="menu-arrow">></text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录按钮 -->
+  <view class="logout-section">
+    <button class="logout-btn" bindtap="onLogout">退出登录</button>
+  </view>
+</view>

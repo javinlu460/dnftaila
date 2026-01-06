@@ -1,0 +1,47 @@
+<!--index.wxml-->
+<view class="container">
+  <view class="header">
+    <view class="page-title">欢迎来到勇士泰拉</view>
+    <text class="subtitle">探索精彩内容</text>
+  </view>
+
+  <!-- 轮播图 -->
+  <view class="banner-section">
+    <swiper class="banner-swiper" indicator-dots="{{true}}" autoplay="{{true}}" interval="{{3000}}" duration="{{500}}">
+      <swiper-item wx:for="{{banners}}" wx:key="id">
+        <image class="banner-image" src="{{item.image}}" mode="aspectFill"></image>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 功能入口 -->
+  <view class="feature-section">
+    <view class="feature-grid">
+      <view class="feature-item" wx:for="{{features}}" wx:key="id" bindtap="onFeatureTap" data-id="{{item.id}}">
+        <view class="feature-icon">{{item.icon}}</view>
+        <text class="feature-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 推荐内容 -->
+  <view class="recommend-section">
+    <view class="section-title">
+      <text class="title-text">推荐内容</text>
+      <text class="more-text" bindtap="onMoreTap">更多 ></text>
+    </view>
+    <view class="recommend-list">
+      <view class="recommend-item card" wx:for="{{recommendList}}" wx:key="id">
+        <image class="recommend-image" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="recommend-info">
+          <text class="recommend-title">{{item.title}}</text>
+          <text class="recommend-desc">{{item.desc}}</text>
+          <view class="recommend-meta">
+            <text class="meta-text">{{item.views}} 浏览</text>
+            <text class="meta-text">{{item.likes}} 点赞</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

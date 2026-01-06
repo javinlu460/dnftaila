@@ -1,0 +1,52 @@
+<!--ranking.wxml-->
+<view class="container">
+  <view class="header">
+    <view class="page-title">排行榜</view>
+    <text class="subtitle">查看最新排名</text>
+  </view>
+
+  <!-- 榜单分类 -->
+  <view class="tabs">
+    <view class="tab-item {{activeTab === index ? 'active' : ''}}" 
+          wx:for="{{tabs}}" 
+          wx:key="id" 
+          wx:for-index="index"
+          bindtap="onTabChange" 
+          data-index="{{index}}">
+      {{item.name}}
+    </view>
+  </view>
+
+  <!-- 榜单列表 -->
+  <view class="ranking-list">
+    <view class="ranking-item" wx:for="{{rankingList}}" wx:key="id">
+      <view class="rank-number rank-{{item.rank <= 3 ? item.rank : 'other'}}">
+        {{item.rank}}
+      </view>
+      <image class="user-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+      <view class="user-info">
+        <text class="user-name">{{item.name}}</text>
+        <text class="user-desc">{{item.desc}}</text>
+      </view>
+      <view class="score-info">
+        <text class="score-number">{{item.score}}</text>
+        <text class="score-label">积分</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 我的排名 -->
+  <view class="my-ranking card">
+    <text class="my-ranking-title">我的排名</text>
+    <view class="my-ranking-content">
+      <view class="my-rank-info">
+        <text class="my-rank-number">{{myRank}}</text>
+        <text class="my-rank-label">当前排名</text>
+      </view>
+      <view class="my-score-info">
+        <text class="my-score-number">{{myScore}}</text>
+        <text class="my-score-label">我的积分</text>
+      </view>
+    </view>
+  </view>
+</view>
